@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>PT. Karya Naptha Belide - Production Flow</title>
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Crect x='6' y='6' width='52' height='52' rx='10' fill='none' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='22' fill='%2338bdf8'%3EKNB%3C/text%3E%3C/svg%3E">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .loader-card {
+      max-width: 380px;
+      width: 100%;
+      background: #1e293b;
+      border: 1.5px solid #334155;
+      border-radius: 14px;
+      padding: 28px 20px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #38bdf8;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3.5px solid #334155;
+      border-top-color: #38bdf8;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .subtext {
+      font-size: 12px;
+      color: #94a3b8;
+      line-height: 1.5;
+    }
+    .fallback-box {
+      display: none;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed #334155;
+    }
+    .btn-fallback {
+      display: inline-block;
+      background: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="loader-card">
+    <div class="brand">PT. KARYA NAPTHA BELIDE</div>
+    <div class="title">KNB PRODUCTION FLOW</div>
+    <div class="spinner"></div>
+    <div id="redirectSubtext" class="subtext">Menghubungkan ke sistem...</div>
+
+    <div id="fallbackBox" class="fallback-box">
+      <div style="font-size: 11px; color: #cbd5e1; margin-bottom: 10px;">
+        Halaman belum berpindah otomatis?
+      </div>
+      <a id="fallbackLink" class="btn-fallback" href="#">🚀 Buka Portal Sekarang</a>
+    </div>
+
+    <noscript>
+      <div style="margin-top: 16px;">
+        <a class="btn-fallback" href="https://script.google.com/macros/s/AKfycbxGxKm8MsLHXpeGCtoyd1asv3oNVlutst4mukVwl5SbElK-G0XjE5tGX2as9HZp6rQ/exec">
+          🚀 Buka Portal Sekarang
+        </a>
+      </div>
+    </noscript>
+  </div>
+
+  <script>
+    (function() {
+      var GAS_EXEC_URL = "https://script.google.com/macros/s/AKfycbxGxKm8MsLHXpeGCtoyd1asv3oNVlutst4mukVwl5SbElK-G0XjE5tGX2as9HZp6rQ/exec";
+      var search = window.location.search || "";
+      var hash = window.location.hash || "";
+      var targetUrl = GAS_EXEC_URL + search + hash;
+
+      var subEl = document.getElementById("redirectSubtext");
+      if (search.indexOf("driverPod=") !== -1) {
+        subEl.innerText = "Membuka konfirmasi pengiriman (e-POD Sopir)...";
+      } else if (search.indexOf("mode=mobile") !== -1) {
+        subEl.innerText = "Membuka Portal Tugas Karyawan...";
+      } else {
+        subEl.innerText = "Membuka Mission Control Dashboard...";
+      }
+
+      var fallbackLink = document.getElementById("fallbackLink");
+      if (fallbackLink) fallbackLink.href = targetUrl;
+
+      setTimeout(function() {
+        var box = document.getElementById("fallbackBox");
+        if (box) box.style.display = "block";
+      }, 2500);
+
+      window.location.replace(targetUrl);
+    })();
+  </script>
+</body>
+</html>
